@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stackly | Premium NFT Marketplace</title>
+    
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <style>
+        .faq-item {
+            background: var(--bg-glass); border: 1px solid var(--border-glass); border-radius: var(--radius-md); margin-bottom: 15px; padding: 20px;
+        }
+        .faq-item details summary {
+            font-size: 1.2rem; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; list-style: none;
+        }
+        .faq-item details summary::-webkit-details-marker { display: none; }
+        .faq-item details[open] summary { margin-bottom: 15px; color: var(--accent-neon-blue); }
+        .testimonial-card { text-align: center; padding: 40px 30px; }
+        .testimonial-card img { width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 20px; border: 3px solid var(--bg-glass); }
+    </style>
+</head>
+<body>
+    <!-- Premium Web3 Preloader -->
+    <div id="premium-preloader">
+        <div class="preloader-content">
+            <div class="cube-container">
+                <div class="cube">
+                    <div class="face front"></div>
+                    <div class="face back"></div>
+                    <div class="face right"></div>
+                    <div class="face left"></div>
+                    <div class="face top"></div>
+                    <div class="face bottom"></div>
+                </div>
+                <div class="cube-rings"></div>
+                <div class="cube-rings ring-2"></div>
+            </div>
+            <div class="loading-status">
+                <p class="loading-text">Discovering Digital Art...</p>
+                <div class="loading-bar-track">
+                    <div class="loading-bar-fill" id="preloader-bar"></div>
+                </div>
+                <div class="loading-percentage" id="preloader-percentage">0%</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Animated Background -->
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+    <div class="page-transition"></div>
+
+    <header>
+        <div class="container navbar">
+            <a href="index.html" class="logo">
+                <img loading="lazy" src="lo1.webp" alt="Stackly Logo">
+            </a>
+            <nav class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="marketplace.html">Explore</a>
+                <a href="artists.html">Artists</a>
+                <a href="collections.html">Collections</a>
+                <a href="about.html">About</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contact</a>
+                  <a href="login.html" class="mobile-auth">Login to Account</a>
+                  <a href="signup.html" class="mobile-auth" style="color: var(--accent-neon-blue);">Create Account</a>
+              </nav>
+            <div class="nav-actions">
+                <button class="btn btn-icon btn-glass" id="theme-toggle" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                                <a href="login.html" class="btn btn-glass magnetic">Login</a>
+                <a href="signup.html" class="btn btn-primary magnetic">Sign Up</a>
+                <button class="menu-toggle" aria-label="Toggle Menu">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Premium Hero Section & 3. Floating Digital Art Cards -->
+        <section class="hero" style="padding: 80px 0 60px; min-height: 100vh; display: flex; align-items: center;">
+            <div class="container hero-grid-3">
+                
+                <!-- Left Column (33%): Content & CTAs -->
+                <div class="hero-content">
+                    <div class="badge hero-animate" style="display: inline-block; margin-bottom: 20px;">🚀 Stackly Originals Series 1</div>
+                    <h1 class="hero-animate" style="font-size: 3.5rem; margin-bottom: 20px; line-height: 1.1;">
+                        Discover & Collect <br>
+                        <span style="background: linear-gradient(90deg, var(--accent-neon-blue), var(--accent-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Premium</span> Digital Art
+                    </h1>
+                    <p class="hero-animate text-secondary" style="font-size: 1.1rem; margin-bottom: 40px; max-width: 500px;">
+                        Welcome to Stackly. The world's fastest, most secure, and visually stunning NFT marketplace built for creators and collectors.
+                    </p>
+                    <div class="hero-animate" style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <a href="marketplace.html" class="btn btn-primary magnetic">Explore Art</a>
+                        <a href="signup.html" class="btn btn-glass magnetic">Get Started</a>
+                    </div>
+                </div>
+                
+                <!-- Center Column (33%): Featured Artwork with Glow -->
+                <div class="hero-slider hero-animate hero-3d-anim" style="position: relative; overflow: hidden; border-radius: var(--radius-lg); box-shadow: 0 0 40px rgba(0,240,255,0.4); border: 1px solid var(--accent-neon-blue);">
+                    <div class="slider-track" id="heroSlider" style="display: flex; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); height: 450px;">
+                        <div class="slide" style="min-width: 100%; position: relative;">
+                            <img loading="lazy" src="image-digi/real_art_1.webp" style="width: 100%; height: 100%; object-fit: cover;">
+                            <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 30px; background: linear-gradient(transparent, rgba(0,0,0,0.9));">
+                                <h3 style="font-size: 1.5rem; color: #fff;">Neon Genesis</h3>
+                                <p style="color: var(--accent-neon-blue);">2.5 ETH</p>
+                            </div>
+                        </div>
+                        <div class="slide" style="min-width: 100%; position: relative;">
+                            <img loading="lazy" src="image-digi/real_art_2.webp" style="width: 100%; height: 100%; object-fit: cover;">
+                            <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 30px; background: linear-gradient(transparent, rgba(0,0,0,0.9));">
+                                <h3 style="font-size: 1.5rem; color: #fff;">Digital Dream</h3>
+                                <p style="color: var(--accent-pink);">1.8 ETH</p>
+                            </div>
+                        </div>
+                        <div class="slide" style="min-width: 100%; position: relative;">
+                            <img loading="lazy" src="image-digi/real_art_3.webp" style="width: 100%; height: 100%; object-fit: cover;">
+                            <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 30px; background: linear-gradient(transparent, rgba(0,0,0,0.9));">
+                                <h3 style="font-size: 1.5rem; color: #fff;">Cyber Punk City</h3>
+                                <p style="color: var(--accent-purple);">4.2 ETH</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column (33%): Statistics Cards Stack -->
+                <div class="hero-stats-stack hero-animate" style="gap: 10px; margin-top: 20px;">
+                    <div class="glass-card stat-card" style="padding: 20px; text-align: center; border: 1px solid var(--accent-purple); background: linear-gradient(135deg, rgba(18,18,37,0.8), rgba(138,43,226,0.05)); transition: transform var(--transition-medium); cursor: pointer;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                        <h3 class="stat-value" style="font-size: 2.5rem; color: var(--accent-neon-blue); margin-bottom: 5px;">$240M+</h3>
+                        <p class="text-secondary" style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Trading Volume</p>
+                    </div>
+                    <div class="glass-card stat-card" style="padding: 20px; text-align: center; border: 1px solid var(--accent-purple); background: linear-gradient(135deg, rgba(18,18,37,0.8), rgba(138,43,226,0.05)); transition: transform var(--transition-medium); cursor: pointer;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                        <h3 class="stat-value" style="font-size: 2.5rem; color: var(--accent-pink); margin-bottom: 5px;">890K+</h3>
+                        <p class="text-secondary" style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">NFTs Minted</p>
+                    </div>
+                    <div class="glass-card stat-card" style="padding: 20px; text-align: center; border: 1px solid var(--accent-purple); background: linear-gradient(135deg, rgba(18,18,37,0.8), rgba(138,43,226,0.05)); transition: transform var(--transition-medium); cursor: pointer;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                        <h3 class="stat-value" style="font-size: 2.5rem; color: var(--accent-purple); margin-bottom: 5px;">120K+</h3>
+                        <p class="text-secondary" style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Verified Artists</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Marquee / Ticker -->
+        <section class="marquee-container bg-glass" style="margin-bottom: 40px;">
+            <div class="marquee-content">
+                <span>TRENDING NFTs ✦ LIVE AUCTIONS ✦ NEW CREATORS ✦ EXCLUSIVE DROPS ✦ DIGITAL ART ✦ STACKLY ORIGINALS ✦</span>
+                <span>TRENDING NFTs ✦ LIVE AUCTIONS ✦ NEW CREATORS ✦ EXCLUSIVE DROPS ✦ DIGITAL ART ✦ STACKLY ORIGINALS ✦</span>
+            </div>
+        </section>
+
+
+
+        <!-- 8. Live Auctions -->
+        <section class="container" style="margin-bottom: 40px;">
+            <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: flex-end; margin-bottom: 40px;" class="gsap-reveal">
+                <div>
+                    <div class="badge" style="background: rgba(255,0,127,0.1); color: var(--accent-pink); border-color: var(--accent-pink); margin-bottom: 10px;"><i class="fa-solid fa-circle-dot" style="animation: glowPulse 2s infinite;"></i> Live Now</div>
+                    <h2 style="font-size: 2.5rem;">Live Auctions</h2>
+                </div>
+                <a href="marketplace.html" class="btn btn-glass">View All Auctions</a>
+            </div>
+            <div class="live-auctions-grid gsap-reveal">
+                <!-- Auction Card 1 -->
+                <div class="glass-card nft-card">
+                    <div class="nft-card-image">
+                        <img loading="lazy" src="image-digi/real_art_8.webp" alt="Auction 1">
+                        <div style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.8); padding: 8px 15px; border-radius: var(--radius-pill); font-weight: bold; border: 1px solid var(--accent-pink); color: var(--accent-pink); backdrop-filter: blur(10px);">
+                            02h : 15m : 44s
+                        </div>
+                    </div>
+                    <div class="nft-info">
+                        <h3 class="nft-title">Ethereal Sphere</h3>
+                        <div class="nft-author"><img loading="lazy" src="image-digi/real_art_11.webp"><span>@Nova</span></div>
+                        <div class="nft-price-row">
+                            <div><div class="price-label">Highest Bid</div><div class="price-value">1.2 ETH</div></div>
+                            <a href="404.html" class="btn btn-primary" style="padding: 8px 16px;">Place Bid</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Auction Card 2 -->
+                <div class="glass-card nft-card">
+                    <div class="nft-card-image">
+                        <img loading="lazy" src="image-digi/real_art_13.webp" alt="Auction 2">
+                        <div style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.8); padding: 8px 15px; border-radius: var(--radius-pill); font-weight: bold; border: 1px solid var(--accent-pink); color: var(--accent-pink); backdrop-filter: blur(10px);">
+                            14h : 30m : 12s
+                        </div>
+                    </div>
+                    <div class="nft-info">
+                        <h3 class="nft-title">Digital Mirage</h3>
+                        <div class="nft-author"><img loading="lazy" src="image-digi/real_art_3.webp"><span>@PixelGod</span></div>
+                        <div class="nft-price-row">
+                            <div><div class="price-label">Highest Bid</div><div class="price-value">5.0 ETH</div></div>
+                            <a href="404.html" class="btn btn-primary" style="padding: 8px 16px;">Place Bid</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Auction Card 3 -->
+                <div class="glass-card nft-card">
+                    <div class="nft-card-image">
+                        <img loading="lazy" src="image-digi/real_art_10.webp" alt="Auction 3">
+                        <div style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.8); padding: 8px 15px; border-radius: var(--radius-pill); font-weight: bold; border: 1px solid var(--accent-pink); color: var(--accent-pink); backdrop-filter: blur(10px);">
+                            05h : 22m : 10s
+                        </div>
+                    </div>
+                    <div class="nft-info">
+                        <h3 class="nft-title">Neon Pulse</h3>
+                        <div class="nft-author"><img loading="lazy" src="image-digi/real_art_5.webp"><span>@CyberArt</span></div>
+                        <div class="nft-price-row">
+                            <div><div class="price-label">Highest Bid</div><div class="price-value">3.5 ETH</div></div>
+                            <a href="404.html" class="btn btn-primary" style="padding: 8px 16px;">Place Bid</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Trending NFTs -->
+        <section class="container" style="margin-bottom: 40px;">
+            <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: flex-end; margin-bottom: 40px;" class="gsap-reveal">
+                <div>
+                    <h2 style="font-size: 2.5rem;">Trending Artworks</h2>
+                    <p class="text-secondary">Most loved and viewed NFTs right now</p>
+                </div>
+            </div>
+                        <style>
+            .marquee-wrapper { overflow: hidden; position: relative; width: 100%; padding: 20px 0; }
+            .marquee-track { display: flex; gap: 30px; width: max-content; animation: marquee-scroll 30s linear infinite; }
+            .marquee-track:hover { animation-play-state: paused; }
+            @keyframes marquee-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(calc(-50% - 15px)); } }
+            .marquee-track .nft-card { width: 100%; max-width: 300px; flex-shrink: 0; }
+            </style>
+            <div class="marquee-wrapper">
+                <div id="trending-nfts" class="marquee-track">
+                <!-- JS Populated -->
+            </div>
+        </section>
+
+        <!-- 4. Featured Collections -->
+        <section class="container" style="margin-bottom: 40px;">
+            <div style="text-align: center; margin-bottom: 50px;" class="gsap-reveal">
+                <h2 style="font-size: 2.5rem; margin-bottom: 15px;">Top Collections</h2>
+                <p class="text-secondary">The highest volume collections on Stackly over the last 7 days.</p>
+            </div>
+            <div class="glass-card gsap-reveal" style="padding: 0; overflow: hidden;">
+                <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                    <thead style="background: rgba(0,0,0,0.3); border-bottom: 1px solid var(--border-glass);">
+                        <tr>
+                            <th style="padding: 20px; color: var(--text-secondary);">Collection</th>
+                            <th style="padding: 20px; color: var(--text-secondary);">Volume</th>
+                            <th style="padding: 20px; color: var(--text-secondary);">Floor Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid var(--border-glass);">
+                            <td style="padding: 20px; display: flex; align-items: center; gap: 15px;">
+                                <span style="font-weight: bold; width: 20px;">1</span>
+                                <img loading="lazy" src="image-digi/real_art_15.webp" style="width: 50px; height: 50px; border-radius: 50%;">
+                                <a href="collections.html" style="font-weight: bold; font-size: 1.1rem;">CyberPunk Universe <i class="fa-solid fa-circle-check" style="color: var(--accent-neon-blue); font-size: 0.9rem;"></i></a>
+                            </td>
+                            <td style="padding: 20px; font-weight: bold;">4,230 ETH <span style="color: #00ff00; font-size: 0.8rem; margin-left: 10px;">+24%</span></td>
+                            <td style="padding: 20px;">0.85 ETH</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 20px; display: flex; align-items: center; gap: 15px;">
+                                <span style="font-weight: bold; width: 20px;">2</span>
+                                <img loading="lazy" src="image-digi/real_art_5.webp" style="width: 50px; height: 50px; border-radius: 50%;">
+                                <a href="collections.html" style="font-weight: bold; font-size: 1.1rem;">Neon Dreams <i class="fa-solid fa-circle-check" style="color: var(--accent-neon-blue); font-size: 0.9rem;"></i></a>
+                            </td>
+                            <td style="padding: 20px; font-weight: bold;">3,120 ETH <span style="color: #ff007f; font-size: 0.8rem; margin-left: 10px;">-5%</span></td>
+                            <td style="padding: 20px;">1.2 ETH</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 6. Popular Artists -->
+        <section class="container" style="margin-bottom: 40px;">
+            <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: flex-end; margin-bottom: 40px;" class="gsap-reveal">
+                <div>
+                    <h2 style="font-size: 2.5rem;">Popular Creators</h2>
+                </div>
+                <a href="artists.html" class="btn btn-glass">View All Artists</a>
+            </div>
+            <div class="testimonials-grid gsap-reveal" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;">
+                <div class="glass-card" style="text-align: center; padding: 30px 20px;">
+                    <img loading="lazy" src="image-digi/real_art_12.webp" style="width: 80px; height: 80px; border-radius: 50%; border: 3px solid var(--accent-neon-blue); margin: 0 auto 15px;">
+                    <h3 style="margin-bottom: 5px;">CyberArtist</h3>
+                    <p class="text-secondary" style="margin-bottom: 15px;">12.4K Followers</p>
+                    <button class="btn btn-glass" style="width: 100%;">Follow</button>
+                </div>
+                <div class="glass-card" style="text-align: center; padding: 30px 20px;">
+                    <img loading="lazy" src="image-digi/real_avatar_15.webp" style="width: 80px; height: 80px; border-radius: 50%; border: 3px solid var(--accent-purple); margin: 0 auto 15px;">
+                    <h3 style="margin-bottom: 5px;">PixelGod</h3>
+                    <p class="text-secondary" style="margin-bottom: 15px;">45.1K Followers</p>
+                    <button class="btn btn-glass" style="width: 100%;">Follow</button>
+                </div>
+                <div class="glass-card" style="text-align: center; padding: 30px 20px;">
+                    <img loading="lazy" src="image-digi/real_art_14.webp" style="width: 80px; height: 80px; border-radius: 50%; border: 3px solid var(--accent-pink); margin: 0 auto 15px;">
+                    <h3 style="margin-bottom: 5px;">HoloDream</h3>
+                    <p class="text-secondary" style="margin-bottom: 15px;">8.2K Followers</p>
+                    <button class="btn btn-glass" style="width: 100%;">Follow</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Testimonials -->
+        <section class="container" style="margin-bottom: 40px;">
+            <div style="text-align: center; margin-bottom: 50px;" class="gsap-reveal">
+                <h2 style="font-size: 2.5rem; margin-bottom: 15px;">What Creators Say</h2>
+                <p class="text-secondary">Join thousands of happy artists and collectors on Stackly.</p>
+            </div>
+            <div class="gsap-reveal">
+                <div class="testimonials-grid">
+                <div class="glass-card testimonial-card">
+                    <img loading="lazy" src="image-digi/person_elena.webp" alt="Elena Rivera" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; margin-bottom: 15px; border: 2px solid var(--accent-neon-blue);">
+                    <p style="font-size: 1.1rem; font-style: italic; margin-bottom: 20px;">"The tools and community on Stackly have allowed me to build a full-time career in crypto art. The platform is truly revolutionary."</p>
+                    <h4 style="color: var(--accent-neon-blue);">Elena Rivera</h4>
+                    <p class="text-secondary" style="font-size: 0.9rem;">Digital Creator</p>
+                </div>
+                <div class="glass-card testimonial-card">
+                    <img loading="lazy" src="image-digi/person_alex.webp" alt="Alex Chen" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; margin-bottom: 15px; border: 2px solid var(--accent-purple);">
+                    <p style="font-size: 1.1rem; font-style: italic; margin-bottom: 20px;">"I've minted on many platforms, but the smooth experience and low fees here are absolutely unbeatable."</p>
+                    <h4 style="color: var(--accent-purple);">Alex Chen</h4>
+                    <p class="text-secondary" style="font-size: 0.9rem;">Generative Artist</p>
+                </div>
+            
+                <div class="glass-card testimonial-card">
+                    <img loading="lazy" src="image-digi/person_sarah.webp" alt="Sarah Jenkins" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; margin-bottom: 15px; border: 2px solid var(--accent-pink);">
+                    <p style="font-size: 1.1rem; font-style: italic; margin-bottom: 20px;">"As a curator, I'm always looking for premium drops. Stackly makes it so easy to discover incredible new talent."</p>
+                    <h4 style="color: var(--accent-pink);">Sarah Jenkins</h4>
+                    <p class="text-secondary" style="font-size: 0.9rem;">NFT Curator</p>
+                </div>
+                <div class="glass-card testimonial-card">
+                    <img loading="lazy" src="image-digi/person_marcus.webp" alt="Marcus Vance" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; margin-bottom: 15px; border: 2px solid var(--accent-neon-blue);">
+                    <p style="font-size: 1.1rem; font-style: italic; margin-bottom: 20px;">"The smart contract integration is flawless. They've built an infrastructure that actually scales with the creators."</p>
+                    <h4 style="color: var(--accent-neon-blue);">Marcus Vance</h4>
+                    <p class="text-secondary" style="font-size: 0.9rem;">Web3 Developer</p>
+                </div>
+            </div>
+</div>
+</section>
+
+        <!-- 10. FAQ -->
+        <section class="container" style="margin-bottom: 40px;">
+            <div style="text-align: center; margin-bottom: 50px;" class="gsap-reveal">
+                <h2 style="font-size: 2.5rem;">Frequently Asked Questions</h2>
+            </div>
+            <div style="max-width: 800px; margin: 0 auto;" class="gsap-reveal">
+                <div class="faq-item">
+                    <details>
+                        <summary>What is an NFT? <i class="fa-solid fa-chevron-down"></i></summary>
+                        <p class="text-secondary" style="margin-top: 15px; line-height: 1.6;">NFT stands for Non-Fungible Token. It is a unique digital asset verified using blockchain technology, giving buyers proof of ownership and authenticity.</p>
+                    </details>
+                </div>
+                <div class="faq-item">
+                    <details>
+                        <summary>How do I buy an NFT on Stackly? <i class="fa-solid fa-chevron-down"></i></summary>
+                        <p class="text-secondary" style="margin-top: 15px; line-height: 1.6;">Simply connect your crypto wallet, browse the marketplace, and click 'Place a bid' or 'Buy Now' on any artwork you like.</p>
+                    </details>
+                </div>
+                <div class="faq-item">
+                    <details>
+                        <summary>What are the gas fees? <i class="fa-solid fa-chevron-down"></i></summary>
+                        <p class="text-secondary" style="margin-top: 15px; line-height: 1.6;">Gas fees vary depending on the blockchain you choose. Stackly supports Ethereum, Polygon, and Solana to give you high speed and low cost options.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- 11. Newsletter & 12. CTA Sections -->
+        <section class="container" style="margin-bottom: 50px;">
+            <div class="glass-card gsap-reveal" style="text-align: center; padding: 80px 40px; background: linear-gradient(135deg, rgba(18,18,37,0.8), rgba(138,43,226,0.1)); border: 1px solid var(--accent-purple); border-radius: var(--radius-xl);">
+                <h2 style="font-size: 3.5rem; margin-bottom: 20px;">Join the Stackly Revolution</h2>
+                <p class="text-secondary" style="max-width: 600px; margin: 0 auto 40px; font-size: 1.2rem;">Get exclusive updates, feature releases, and drops directly in your inbox. Be part of the future of digital art.</p>
+                <form class="input-group" style="max-width: 500px; margin: 0 auto 40px; display: flex; ">
+                    <input type="email" placeholder="Your Email Address" required style="flex: 1;">
+                    <button type="submit" class="btn btn-primary magnetic">Subscribe</button>
+                </form>
+                <div style="display: flex; gap: 20px; justify-content: center;">
+                    <a href="signup.html" class="btn btn-primary magnetic" style="padding: 15px 40px; font-size: 1.1rem;">Create an Account</a>
+                    <a href="artist-dashboard.html" class="btn btn-glass magnetic" style="padding: 15px 40px; font-size: 1.1rem;">Start Selling</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 13. Beautiful Footer -->
+        <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="margin-bottom: 20px; display: inline-flex;">
+                        <img loading="lazy" src="lo1.webp" alt="Stackly Logo">
+                    </a>
+                    <p>The world's premium digital marketplace for crypto collectibles and non-fungible tokens.</p>
+                    <div class="social-links">
+                        <a href="404.html"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="404.html"><i class="fa-brands fa-discord"></i></a>
+                        <a href="404.html"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Marketplace</h4>
+                    <ul class="footer-links">
+                        <li><a href="marketplace.html">Explore</a></li>
+                        <li><a href="artists.html">Artists</a></li>
+                        <li><a href="collections.html">Collections</a></li>
+                        <li><a href="404.html">Activity</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>My Account</h4>
+                    <ul class="footer-links">
+                        <li><a href="user-dashboard.html">User Dashboard</a></li>
+                        <li><a href="artist-dashboard.html">Artist Dashboard</a></li>
+                        <li><a href="404.html">Watchlist</a></li>
+                        <li><a href="404.html">Settings</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="blog.html">Blog</a>
+                <a href="contact.html">Contact</a></li>
+                        <li><a href="404.html">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Stackly NFT Marketplace. All rights reserved.</p>
+                <div style="display: flex; gap: 20px;">
+                    <a href="404.html">Privacy Policy</a>
+                    <a href="404.html">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" integrity="sha512-16esztaSRplJROstbIIdwX3N97V1+pZvV33ABoG1H2OyTttBxEQSQBxgGviWaiEa424G4+A3rA82Rk3F2L7y/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" integrity="sha512-lcxaC5m/zX6yEaR8z6sXNlEty3f31jY01O94w8k93WzL345X2uGg5E1+w4hLkt4IypU/t9L/B1gX6M0+D/fS7Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="js/mock-data.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if(typeof renderNFTCards === 'function') {
+                renderNFTCards('trending-nfts', 8);
+                // Make dynamically rendered cards visible since they bypassed the initial observer
+                setTimeout(() => {
+                    const cards = document.querySelectorAll('#trending-nfts .gsap-reveal');
+                    cards.forEach((card, index) => {
+                        setTimeout(() => card.classList.add('visible'), index * 100);
+                    });
+                }, 300);
+            }
+            
+            // Basic FAQ Accordion Toggle functionality if needed for icon swapping
+            const details = document.querySelectorAll('details');
+            details.forEach(detail => {
+                detail.addEventListener('toggle', (e) => {
+                    const icon = detail.querySelector('i');
+                    if(detail.open) {
+                        icon.classList.remove('fa-chevron-down');
+                        icon.classList.add('fa-chevron-up');
+                    } else {
+                        icon.classList.remove('fa-chevron-up');
+                        icon.classList.add('fa-chevron-down');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
